@@ -7,6 +7,14 @@ from io import BytesIO
 import re
 from fpdf import FPDF
 import textwrap
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Load .env from root directory (parent of frontend)
+env_path = Path(__file__).resolve().parent.parent / ".env"
+load_dotenv(dotenv_path=env_path)
+
 # ============ PAGE CONFIG ============
 st.set_page_config(
     page_title="AI Commit Whisperer",
@@ -50,7 +58,7 @@ st.markdown("""
 with st.sidebar:
     st.markdown("## ⚙️ Configuration")
     repo = st.text_input("🔗 GitHub Repository", "tasneem38/ai-commit-demo")
-    token = st.text_input("🔑 GitHub Token", type="password")
+    token = st.text_input("🔑 GitHub Token", type="password", value=os.getenv("GITHUB_TOKEN", ""))
     num_commits = st.slider("📦 Number of commits", 1, 30, 10)
     summarize_btn = st.button("✨ Generate AI Summary")
 
